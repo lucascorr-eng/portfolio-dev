@@ -94,6 +94,7 @@ function Header() {
       )}
 
       <aside
+        inert={!isMenuOpen}
         className={`fixed top-0 right-0 z-50 flex h-screen w-[86%] max-w-[320px]
         flex-col bg-white px-4 pb-5 pt-4 transition-transform duration-300 ease-out
         ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}

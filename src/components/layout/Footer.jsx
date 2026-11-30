@@ -1,11 +1,7 @@
-import { Fragment, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import DividerLine from "../ui/DividerLine";
 
 const credit = "© 2026 LucasCorrea.dev — feito com muito café";
-const creditWords = Array.from(credit.matchAll(/\S+/g), (match) => ({
-  word: match[0],
-  start: match.index,
-}));
 const socialLinks = [
   { label: "github", href: "https://github.com/lucascorr-eng" },
   { label: "linkedin", href: "https://www.linkedin.com/in/lucas-corr%C3%AAa-b09bbb34a/" },
@@ -45,25 +41,7 @@ function Footer() {
       <footer className=" w-full lg:grid-cols-2 lg:gap-x-8 lg:w-full lg:max-w-480 lg:mx-auto">
         <div className="grid justify-center gap-2 font-firaCode text-gray-500 text-xs p-6 lg:px-12 lg:flex lg:justify-between lg:text-base">
           <span ref={creditRef} className="footer-credit text-center">
-            <span className="sr-only">{credit}</span>
-            <span aria-hidden="true">
-              {creditWords.map(({ word, start }) => (
-                <Fragment key={start}>
-                  {start > 0 && " "}
-                  <span className="inline-block whitespace-nowrap">
-                    {Array.from(word, (character, index) => (
-                      <span
-                        key={index}
-                        className="footer-credit-letter inline-block"
-                        style={{ "--letter-index": start + index }}
-                      >
-                        {character}
-                      </span>
-                    ))}
-                  </span>
-                </Fragment>
-              ))}
-            </span>
+            {credit}
           </span>
           <div
             ref={linksRef}

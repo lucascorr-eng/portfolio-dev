@@ -1,4 +1,5 @@
 import DividerLine from "../../components/ui/DividerLine";
+import { projectDemos } from "./projectDemos";
 import git from "../../assets/icons/git.svg";
 import task from "../../assets/icons/task.svg";
 import movie from "../../assets/icons/movie.svg"
@@ -27,7 +28,7 @@ function ProjectsListSection() {
               <DividerLine />
               <div className="flex gap-6 mt-2">
                 <a
-                  href="https://search-github-api-bx6p.vercel.app/"
+                  href={projectDemos.githubUserSearch}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -62,7 +63,7 @@ function ProjectsListSection() {
               <DividerLine />
               <div className="flex gap-6 mt-2">
                 <a
-                  href="https://todo-list-react-five-tawny.vercel.app/"
+                  href={projectDemos.taskManager}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -98,7 +99,7 @@ function ProjectsListSection() {
               <DividerLine />
               <div className="flex gap-6 mt-2">
                 <a
-                  href="https://lucascorr-eng.github.io/the_movie/"
+                  href={projectDemos.movieSearch}
                   target="_blank"
                   rel="noreferrer"
                 >

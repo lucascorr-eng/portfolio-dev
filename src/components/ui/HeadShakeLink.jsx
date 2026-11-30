@@ -16,11 +16,13 @@ function HeadShakeLink({ as = Link, buttonClassName, children, ...props }) {
   const LinkComponent = as;
   const button = useRef(null);
   const animation = useRef(null);
-  const stopFrame = useRef(null);
+  const returnMotion = useRef(null);
+  const stopTimer = useRef(null);
 
   useEffect(() => {
     return () => {
-      cancelAnimationFrame(stopFrame.current);
+      clearTimeout(stopTimer.current);
+      returnMotion.current?.cancel();
       animation.current?.cancel();
     };
   }, []);
@@ -30,54 +32,41 @@ function HeadShakeLink({ as = Link, buttonClassName, children, ...props }) {
       return;
     }
 
-    cancelAnimationFrame(stopFrame.current);
-    if (animation.current) {
-      animation.current.play();
-      return;
-    }
+    clearTimeout(stopTimer.current);
+    if (animation.current) return;
 
-    animation.current = button.current.animate(keyframes, {
+    const element = button.current;
+    const currentPose = getComputedStyle(element).transform;
+    returnMotion.current?.cancel();
+    animation.current = element.animate(keyframes, {
       duration,
       iterations: Infinity,
     });
+    // Blend any unfinished return into the new cycle instead of snapping to zero.
+    if (currentPose !== "none") {
+      returnMotion.current = element.animate(
+        [{ transform: currentPose }, { transform: restTransform }],
+        { duration: 100, easing: "ease-out", composite: "add" },
+      );
+    }
   }
 
   function stopShake() {
     const shake = animation.current;
     if (!shake) return;
 
-    cancelAnimationFrame(stopFrame.current);
-    const releaseTime = performance.now() + 150;
-
-    function settle(now) {
-      if (now < releaseTime) {
-        stopFrame.current = requestAnimationFrame(settle);
-        return;
-      }
-
-      const startTime = shake.currentTime ?? 0;
-      const phase = startTime % duration;
-      const remaining = duration - phase;
-
-      shake.pause();
-      // Ease the current cycle to its natural resting pose without restarting it.
-      function slowDown(frameTime) {
-        const progress = Math.min((frameTime - now) / (remaining * 2), 1);
-        const eased = 1 - (1 - progress) ** 2;
-        shake.currentTime = startTime + remaining * eased;
-
-        if (progress < 1) {
-          stopFrame.current = requestAnimationFrame(slowDown);
-        } else {
-          shake.cancel();
-          animation.current = null;
-        }
-      }
-
-      stopFrame.current = requestAnimationFrame(slowDown);
-    }
-
-    stopFrame.current = requestAnimationFrame(settle);
+    clearTimeout(stopTimer.current);
+    stopTimer.current = setTimeout(() => {
+      const element = button.current;
+      const currentPose = getComputedStyle(element).transform;
+      returnMotion.current?.cancel();
+      shake.cancel();
+      animation.current = null;
+      returnMotion.current = element.animate(
+        [{ transform: currentPose }, { transform: restTransform }],
+        { duration: 250, easing: "ease-out" },
+      );
+    }, 150);
   }
 
   return (

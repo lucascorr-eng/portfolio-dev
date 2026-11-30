@@ -75,7 +75,7 @@ function HeroSection() {
         }}
       >
         <div className="order-1">
-          <div className="hero-enter-left bg-green-100 font-firaCode text-xs font-medium text-green-700 rounded-2xl inline-flex items-center gap-2 px-4 py-1 mb-5" style={{ "--hero-delay": "480ms" }}>
+          <div className="hero-enter-left bg-green-100 font-firaCode text-xs font-medium text-green-700 rounded-2xl inline-flex items-center gap-2 px-4 py-1 mb-5" style={{ "--hero-delay": "300ms" }}>
             <span className="h-2 w-2 bg-green-700 rounded-full "></span>
             <p>disponível para trabalho</p>
           </div>
@@ -85,7 +85,7 @@ function HeroSection() {
           <h1 className="hero-enter-left text-3xl font-bold mb-5">
             Dev <span className="text-green-700">Full Stack</span> & software Engineer
           </h1>
-          <p className="hero-enter-left text-gray-500 mb-5" style={{ "--hero-delay": "160ms" }}>
+          <p className="hero-enter-left text-gray-500 mb-5" style={{ "--hero-delay": "100ms" }}>
             Desenvolvo aplicações completas, com atenção à experiência do usuário, organização do código e foco em performance e escalabilidade.
           </p>
         </div>
@@ -121,7 +121,7 @@ function HeroSection() {
           })}
         </div>
 
-        <div className="hero-enter-left mt-8 grid grid-cols-2 gap-3 order-5 lg:order-5 lg:mt-4 lg:flex" style={{ "--hero-delay": "320ms" }}>
+        <div className="hero-enter-left mt-8 grid grid-cols-2 gap-3 order-5 lg:order-5 lg:mt-4 lg:flex" style={{ "--hero-delay": "200ms" }}>
           <Link
             to="/projects"
             className="button-hover group block"

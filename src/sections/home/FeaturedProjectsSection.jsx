@@ -5,6 +5,7 @@ import git from "../../assets/icons/git.svg"
 import task from "../../assets/icons/task.svg"
 import movie from "../../assets/icons/movie.svg"
 import { Link } from "react-router-dom";
+import { projectDemos } from "../projects/projectDemos";
 
 function FeaturedProjectsSection() {
   const sectionRef = useRef(null);
@@ -44,7 +45,13 @@ function FeaturedProjectsSection() {
         </div>
 
         <div className="featured-projects-grid grid mt-6 lg:grid lg:grid-cols-3 lg:gap-4">
-          <div className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
+          <a
+            href={projectDemos.githubUserSearch}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Abrir demonstração de GitHub User Search em nova aba"
+            className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden"
+          >
             <div className="bg-blue-100 w-25 h-35 items-center justify-center flex lg:w-full ">
               <img src={git} alt="" className="w-10 h-10" />
             </div>
@@ -61,8 +68,14 @@ function FeaturedProjectsSection() {
                 <span className="bg-mist-100 px-3 rounded-md">CSS</span>
               </div>
             </div>
-          </div>
-          <div className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
+          </a>
+          <a
+            href={projectDemos.taskManager}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Abrir demonstração de Task Manager em nova aba"
+            className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden"
+          >
             <div className="bg-green-100 w-25 h-35 items-center justify-center flex lg:w-full ">
               <img src={task} alt="" className="w-10 h-10" />
             </div>
@@ -74,8 +87,14 @@ function FeaturedProjectsSection() {
                 <span className="bg-mist-100 px-3 rounded-md">CSS</span>
               </div>
             </div>
-          </div>
-          <div className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
+          </a>
+          <a
+            href={projectDemos.movieSearch}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Abrir demonstração de Movie & Series Search em nova aba"
+            className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden"
+          >
             <div className="bg-red-100 w-25 h-35 items-center justify-center flex lg:w-full ">
               <img src={movie} alt="" className="w-10 h-10" />
             </div>
@@ -88,7 +107,7 @@ function FeaturedProjectsSection() {
                 <span className="bg-mist-100 px-3 rounded-md">HTML / CSS</span>
               </div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
       <DividerLine />
