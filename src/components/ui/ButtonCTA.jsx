@@ -1,10 +1,17 @@
 import HeadShakeLink from "./HeadShakeLink";
+import { useScrollReveal } from "./useScrollReveal";
 
 function ButtonCTA() {
+  const revealRef = useScrollReveal();
+
   return (
     <>
       <div className="font-inter  text-sm px-6 mt-12 md:px-12 lg:w-full lg:max-w-480 lg:mx-auto">
-        <div className="bg-mist-100 px-4 py-6 rounded-xl lg:flex lg:justify-between">
+        <div
+          ref={revealRef}
+          className="cta-scroll-reveal bg-mist-100 px-4 py-6 rounded-xl lg:flex lg:justify-between"
+          onFocus={(event) => { event.currentTarget.dataset.reveal = "shown"; }}
+        >
           <div className="grid mb-4">
             <h2 className="font-bold text-xl">vamos construir algo juntos?</h2>
             <p className="text-gray-500">
