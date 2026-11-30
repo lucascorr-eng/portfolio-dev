@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import arrow from "../../assets/icons/arrow-right.svg";
 import DividerLine from "../../components/ui/DividerLine";
 import git from "../../assets/icons/git.svg"
@@ -6,18 +7,44 @@ import movie from "../../assets/icons/movie.svg"
 import { Link } from "react-router-dom";
 
 function FeaturedProjectsSection() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const section = sectionRef.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.15) return;
+
+      if (section.dataset.reveal === "pending") {
+        section.dataset.reveal = "visible";
+      }
+      observer.disconnect();
+    }, { threshold: 0.15 });
+
+    section.dataset.reveal = "pending";
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-      <div className="font-inter  text-sm px-6 mt-6 md:px-12 lg:w-full lg:max-w-480 lg:mx-auto">
+      <div
+        ref={sectionRef}
+        className="featured-projects-reveal font-inter text-sm px-6 mt-6 md:px-12 lg:w-full lg:max-w-480 lg:mx-auto"
+        onFocus={(event) => { event.currentTarget.dataset.reveal = "shown"; }}
+      >
         <div className="flex justify-between">
           <h2 className="font-bold text-xl">projetos em destaque</h2>
-          <Link to={"/projects"} className="flex items-center text-gray-500">
-            ver todos <img src={arrow} alt="" className="w-4 h-4" />
+          <Link to={"/projects"} className="text-link-hover flex items-center text-gray-500">
+            <span className="flex items-center">
+              ver todos <img src={arrow} alt="" className="w-4 h-4" />
+            </span>
           </Link>
         </div>
 
-        <div className="grid mt-6 lg:grid lg:grid-cols-3 lg:gap-4 ">
-          <div className="flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
+        <div className="featured-projects-grid grid mt-6 lg:grid lg:grid-cols-3 lg:gap-4">
+          <div className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
             <div className="bg-blue-100 w-25 h-35 items-center justify-center flex lg:w-full ">
               <img src={git} alt="" className="w-10 h-10" />
             </div>
@@ -35,7 +62,7 @@ function FeaturedProjectsSection() {
               </div>
             </div>
           </div>
-          <div className="flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
+          <div className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
             <div className="bg-green-100 w-25 h-35 items-center justify-center flex lg:w-full ">
               <img src={task} alt="" className="w-10 h-10" />
             </div>
@@ -48,7 +75,7 @@ function FeaturedProjectsSection() {
               </div>
             </div>
           </div>
-          <div className="flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
+          <div className="featured-project-card flex gap-3 border border-gray-500 rounded-xl py-2 mb-6 lg:grid lg:py-0 overflow-hidden">
             <div className="bg-red-100 w-25 h-35 items-center justify-center flex lg:w-full ">
               <img src={movie} alt="" className="w-10 h-10" />
             </div>

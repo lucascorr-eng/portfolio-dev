@@ -7,8 +7,10 @@ function SkillsPreviewSection() {
       <div className="font-inter  text-sm px-6 mt-6 md:px-12 lg:w-full lg:max-w-480 lg:mx-auto">
         <div className="flex justify-between mb-4">
           <h2 className="font-bold text-xl">habilidades técnicas</h2>
-          <Link to={"/skills"} className="flex items-center text-gray-500">
-            ver todos <img src={arrow} alt="" className="w-4 h-4" />
+          <Link to={"/skills"} className="text-link-hover flex items-center text-gray-500">
+            <span className="flex items-center">
+              ver todos <img src={arrow} alt="" className="w-4 h-4" />
+            </span>
           </Link>
         </div>
 

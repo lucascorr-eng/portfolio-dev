@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import HeadShakeLink from "./HeadShakeLink";
 
 function ButtonCTA() {
   return (
@@ -17,25 +17,30 @@ function ButtonCTA() {
                 href="https://github.com/lucascorr-eng"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl py-3 border border-gray-400 text-center lg:px-5"
+                className="button-hover group"
               >
-                github
+                <span className="block rounded-xl border border-gray-400 py-3 text-center group-hover:border-black group-hover:bg-black group-hover:text-white lg:px-5">
+                  github
+                </span>
               </a>
               <a
                 href="https://www.linkedin.com/in/lucas-corr%C3%AAa-b09bbb34a/"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl py-3 border border-gray-400 text-center lg:px-5"
+                className="button-hover group"
               >
-                linkedin
+                <span className="block rounded-xl border border-gray-400 py-3 text-center group-hover:border-black group-hover:bg-black group-hover:text-white lg:px-5">
+                  linkedin
+                </span>
               </a>
 
-              <Link
+              <HeadShakeLink
                 to={"/contact"}
-                className="mt-3 block rounded-xl py-3 bg-black text-white text-center w-full col-span-2 lg:mt-0 lg:px-5"
+                className="button-hover mt-3 block w-full col-span-2 lg:mt-0"
+                buttonClassName="block rounded-xl py-3 bg-black text-white text-center lg:px-5"
               >
                 entrar em contato
-              </Link>
+              </HeadShakeLink>
             </div>
           </div>
         </div>

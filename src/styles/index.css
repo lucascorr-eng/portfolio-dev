@@ -7,4 +7,196 @@
   --font-inter: "Inter", sans-serif;
 }
 
+.button-hover > span {
+  pointer-events: none;
+  transition-property: background-color, border-color, color, outline-color, scale;
+  transition-duration: 450ms;
+  transition-timing-function: ease-in-out;
+}
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button-hover:hover > span {
+    scale: 1.05;
+  }
+}
+
+.text-link-hover {
+  @apply transition-colors duration-450 ease-in-out hover:text-black focus-visible:text-black;
+
+  & > span {
+    @apply pointer-events-none motion-safe:transition-transform motion-safe:duration-450 motion-safe:ease-in-out;
+  }
+
+  & img {
+    @apply transition-[filter] duration-450 ease-in-out;
+  }
+
+  &:focus-visible img {
+    filter: brightness(0);
+  }
+
+  @variant hover {
+    & img {
+      filter: brightness(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-link-hover:focus-visible > span {
+    scale: 1.1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .text-link-hover:hover > span {
+    scale: 1.1;
+  }
+
+  .featured-project-card,
+  .featured-project-card img {
+    transition: scale 450ms ease-in-out;
+  }
+
+  .featured-project-card:hover {
+    scale: 1.05;
+  }
+
+  .featured-project-card:hover img {
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-name-letter,
+  .footer-credit[data-reveal="visible"] .footer-credit-letter {
+    animation: back-in calc(460ms / var(--letter-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--letter-index) * 65ms / var(--letter-speed, 1));
+  }
+
+  .footer-credit {
+    --letter-speed: 1.87;
+  }
+
+  .footer-credit[data-reveal="pending"] .footer-credit-letter {
+    opacity: 0;
+  }
+
+  .hero-enter-left,
+  .hero-enter-right {
+    animation: slide-in-x var(--hero-entrance-duration) ease-out var(--hero-delay, 0ms) backwards;
+  }
+
+  .hero-enter-right {
+    --entrance-offset: 28px;
+    animation-duration: var(--hero-right-entrance-duration);
+  }
+
+  .hero-enter-left:focus-within {
+    animation: none;
+  }
+
+  .hero-reveal-character {
+    animation: hero-reveal var(--hero-character-duration) ease-out var(--hero-delay) backwards;
+  }
+
+  .hero-card-text {
+    animation: hero-card-text-in var(--hero-card-text-duration) ease-out var(--hero-delay) backwards;
+  }
+
+  .featured-projects-reveal[data-reveal="pending"],
+  .footer-links-reveal[data-reveal="pending"] {
+    opacity: 0;
+  }
+
+  .featured-projects-reveal[data-reveal="visible"] {
+    --featured-projects-duration: 0.5s;
+    animation: featured-projects-fade-up var(--featured-projects-duration) ease-out;
+  }
+
+  .featured-projects-reveal[data-reveal="visible"] .featured-projects-grid {
+    animation: featured-projects-focus var(--featured-projects-duration) ease-out;
+  }
+
+  .footer-links-reveal[data-reveal="visible"] {
+    --entrance-offset: 28px;
+    animation: slide-in-x 320ms ease-out;
+  }
+}
+
+@keyframes back-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.76);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translateX(0) scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slide-in-x {
+  from {
+    opacity: 0;
+    transform: translateX(var(--entrance-offset, -28px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hero-card-text-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes featured-projects-fade-up {
+  /* The bottom clip offsets the translation so it stays aligned with the divider. */
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+    clip-path: inset(0 -64px 100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 -64px 0);
+  }
+}
+
+@keyframes featured-projects-focus {
+  from {
+    filter: blur(1.44px);
+  }
+
+  55% {
+    filter: blur(0.84px);
+  }
+
+  82%, to {
+    filter: blur(0);
+  }
+}
